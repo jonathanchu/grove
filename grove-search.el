@@ -31,9 +31,8 @@
 (require 'grove-core)
 (require 'subr-x)
 
-(declare-function consult--grep "consult")
-(declare-function consult--ripgrep-make-builder "consult")
-(declare-function consult--find "consult")
+(declare-function consult--grep "ext:consult")
+(declare-function consult--ripgrep-make-builder "ext:consult")
 (defvar consult-ripgrep-args)
 (defvar consult-async-split-style)
 
