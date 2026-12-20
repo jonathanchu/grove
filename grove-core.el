@@ -107,6 +107,11 @@ Passed to `format-time-string'."
 (defvar grove--profile-caches (make-hash-table :test #'eq)
   "Hash table mapping profile name symbols to their vault cache hash tables.")
 
+(defvar grove--cache (make-hash-table :test #'equal)
+  "Hash table mapping absolute file paths to note metadata plists.
+Used when no profile is active.
+Each value is a plist with keys :title :tags :links :mtime.")
+
 (defun grove--profile-directory (profile)
   "Return the expanded root directory of PROFILE, or nil if it has none.
 PROFILE is an entry of `grove-profiles'."
@@ -161,11 +166,6 @@ Profiles with no `:directory' are skipped."
             (throw 'found (car profile))))))))
 
 ;;;; Vault cache
-
-(defvar grove--cache (make-hash-table :test #'equal)
-  "Hash table mapping absolute file paths to note metadata plists.
-Used when no profile is active.
-Each value is a plist with keys :title :tags :links :mtime.")
 
 (defconst grove--hashtag-regexp
   "\\(?:^\\|[^[:alnum:]_#]\\)#\\([[:alnum:]_][[:alnum:]_/-]*\\)\\b"
