@@ -31,8 +31,6 @@
 
 (require 'grove-core)
 
-(declare-function grove--unique-path "grove-core" (directory filename))
-
 ;;;; Faces
 
 (defface grove-link

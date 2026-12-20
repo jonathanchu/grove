@@ -31,8 +31,6 @@
 (require 'grove-core)
 (require 'subr-x)
 
-(declare-function grove--profile-for-file "grove-core")
-
 (defconst grove-backlink-buffer-name "*grove-backlinks*"
   "Name of the backlinks buffer.")
 
