@@ -468,7 +468,7 @@ Intended for `directory-files-recursively', which matches with
   "Return non-nil when FILE has an extension in `grove-file-extensions'.
 Compares case-insensitively so callers agree with the vault scan in
 `grove--refresh-cache', which folds case."
-  (when-let ((ext (file-name-extension file)))
+  (when-let* ((ext (file-name-extension file)))
     (seq-contains-p grove-file-extensions ext #'string-equal-ignore-case)))
 
 (defun grove--cacheable-note-p (file)
@@ -570,7 +570,7 @@ case for Markdown unless the user has installed `markdown-mode'."
 Returns nil rather than signaling when the active profile is
 misconfigured: this runs from `after-change-major-mode-hook' and
 `buffer-list-update-hook', where an error would break unrelated buffers."
-  (when-let ((dir (ignore-errors (grove--active-directory))))
+  (when-let* ((dir (ignore-errors (grove--active-directory))))
     (and file (string-prefix-p dir (expand-file-name file)))))
 
 (provide 'grove-core)

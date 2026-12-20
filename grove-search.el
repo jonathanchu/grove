@@ -80,7 +80,7 @@ Consult reads as an Emacs regexp.  SPLIT-STYLE overrides
   (grove--refresh-cache)
   (let* ((titles (grove--note-titles))
          (choice (completing-read "Find note: " (mapcar #'car titles) nil t)))
-    (when-let ((path (cdr (assoc choice titles))))
+    (when-let* ((path (cdr (assoc choice titles))))
       (find-file path))))
 
 ;;;; Tag search

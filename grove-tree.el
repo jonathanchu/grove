@@ -453,7 +453,7 @@ insert its visible descendants."
   (let ((win (get-buffer-window grove-tree-buffer-name)))
     (when win
       (delete-window win)))
-  (when-let ((buf (get-buffer grove-tree-buffer-name)))
+  (when-let* ((buf (get-buffer grove-tree-buffer-name)))
     (kill-buffer buf)))
 
 (provide 'grove-tree)
