@@ -474,11 +474,11 @@ Compares case-insensitively so callers agree with the vault scan in
 (defun grove--cacheable-note-p (file)
   "Return non-nil when FILE should be included in the note cache.
 Only lock files need excluding here.  Callers scan with
-`grove--note-regexp', which already leaves out autosave
-(\"#note.org#\") and backup (\"note.org~\") files.  It does not leave
-out the \".#note.org\" symlink Emacs creates while a buffer is
-modified, and that symlink dangles once the note is renamed or deleted,
-which breaks the whole refresh."
+`grove--note-regexp', which already leaves out autosave (\"#note.org#\")
+and backup (\"note.org~\") files.  It does not leave out the
+\".#note.org\" symlink Emacs creates while a buffer is modified, and
+that symlink dangles once the note is renamed or deleted, which breaks
+the whole refresh."
   (not (string-prefix-p ".#" (file-name-nondirectory file))))
 
 (defun grove--refresh-cache ()
